@@ -51,3 +51,12 @@ export interface PostFilters {
   limit: number;
   page: number;
 }
+
+export interface CreateComment {
+  body: string;
+  authorId: number;
+}
+
+export interface UpdateComment {
+  body: string;
+}
