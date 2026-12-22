@@ -11,4 +11,5 @@ app.use("/posts", postsRouter);
 app.use(commentsRouter);
 app.use(notFound);
 app.use(handleError);
-app.listen(Number(process.env.PORT ?? 3001));
+const port = Number(process.env.PORT ?? 3001);
+app.listen(port, () => console.log(`Сервер запущен: http://localhost:${port}`));

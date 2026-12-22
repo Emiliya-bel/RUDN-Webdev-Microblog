@@ -11,7 +11,7 @@ export function handleError(error: unknown, _req: Request, res: Response, _next:
     res.status(statuses[error.kind]).json({ error: error.message });
     return;
   }
-  if (typeof error === "object" && error !== null && "status" in error && error.status === 400) {
+  if (typeof error === "object" && error !== null && "status" in error && (error.status === 400 || error.status === 413)) {
     res.status(400).json({ error: "Некорректный запрос" });
     return;
   }

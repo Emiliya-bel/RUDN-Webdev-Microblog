@@ -1,7 +1,7 @@
 import { Router } from "express";
 import * as controller from "../controllers/users.controller.ts";
 import { validatePathId } from "../controllers/params.ts";
-import { validateCreateUser, validateUpdateUser } from "../middleware/validation.ts";
+import { validateCreateUser, validateUpdateUser } from "../middleware/users.validation.ts";
 
 export const usersRouter = Router();
 
