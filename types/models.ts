@@ -33,3 +33,21 @@ export interface CreateUser {
 }
 
 export type UpdateUser = Partial<CreateUser>;
+
+export interface CreatePost {
+  title: string;
+  body: string;
+  authorId: number;
+}
+
+export type UpdatePost = Partial<Pick<CreatePost, "title" | "body">>;
+
+export type PostSort = "new" | "old" | "title";
+
+export interface PostFilters {
+  authorId?: number;
+  q?: string;
+  sort: PostSort;
+  limit: number;
+  page: number;
+}
